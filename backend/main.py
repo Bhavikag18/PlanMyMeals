@@ -1,8 +1,13 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
+import sqlite3
+
 from recommender import DietRecommender
 from fastapi.middleware.cors import CORSMiddleware
 import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 app = FastAPI()
 
@@ -14,6 +19,19 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# Database setup
+def init_db():
+    conn = sqlite3.connect('users.db')
+    c = conn.cursor()
+    c.execute('''CREATE TABLE IF NOT EXISTS users
+                 (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, mobile TEXT, password TEXT)''')
+    conn.commit()
+    conn.close()
+
+
+init_db()
+
 
 # Initialize recommender
 # Ensure data exists
@@ -36,7 +54,45 @@ class UserInput(BaseModel):
     gender: str
     activity: str
     preference: str
-    goal: str # Added goal field
+    goal: str
+    health_condition: str = "None" # Added health_condition field
+
+class UserSignup(BaseModel):
+    name: str
+    mobile: str
+    password: str
+
+class UserLogin(BaseModel):
+    mobile: str
+    password: str
+
+@app.post("/signup")
+def signup(user: UserSignup):
+    conn = sqlite3.connect('users.db')
+    c = conn.cursor()
+    try:
+        c.execute("INSERT INTO users (name, mobile, password) VALUES (?, ?, ?)", (user.name, user.mobile, user.password))
+        conn.commit()
+        return {"message": "User signed up successfully", "name": user.name}
+    except sqlite3.Error as e:
+         return {"error": str(e)}
+    finally:
+        conn.close()
+
+@app.post("/login")
+def login(user: UserLogin):
+    conn = sqlite3.connect('users.db')
+    c = conn.cursor()
+    c.execute("SELECT name FROM users WHERE mobile=? AND password=?", (user.mobile, user.password))
+    result = c.fetchone()
+    conn.close()
+    
+    if result:
+        return {"message": "Login successful", "name": result[0]}
+    else:
+        return {"error": "Invalid credentials"}
+
+
 
 @app.post("/recommend")
 def get_recommendation(user_input: UserInput):
@@ -47,7 +103,8 @@ def get_recommendation(user_input: UserInput):
         user_input.gender,
         user_input.activity,
         user_input.preference,
-        user_input.goal # Pass goal to recommender
+        user_input.goal,
+        user_input.health_condition # Pass health_condition
     )
     return plan
 

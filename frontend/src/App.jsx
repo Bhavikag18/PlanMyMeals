@@ -19,7 +19,8 @@ function App() {
         gender: formData.gender,
         activity: formData.activity,
         preference: formData.preference,
-        goal: formData.goal
+        goal: formData.goal,
+        health_condition: formData.health_condition
       });
       setResult(response.data);
     } catch (error) {

@@ -10,6 +10,10 @@ A personalized diet recommendation application that uses Machine Learning to gen
   - **Realistic Limits**: Caps Chapatis at 4 and adds extra sides (Pulao, 2nd Sabzi) if more calories are needed.
   - **Complete Meals**: Adds sides (Raita, Salad) and beverages (Chaas, Lassi) to make meals wholesome.
 - **Variety**: Ensures Lunch and Dinner are never the same dish in one day.
+- **Medical Mode (Startup Feature)**: 
+  - **Diabetes Friendly**: Automatically filters out high-sugar and high-GI foods.
+  - **PCOS Friendly**: Prioritizes high-protein, low-sugar options.
+  - **Hypertension Safe**: Avoids high-sodium foods like pickles and processed snacks.
 - **Modern UI**: Beautiful Glassmorphism design.
 
 ## 🚀 How to Run (Step-by-Step)
@@ -80,21 +84,55 @@ The frontend is the website you interact with.
 
 ---
 
-## 🧠 Algorithms & Logic Used
+## 7. Methodology / Model Description
+The methodology consists of three major components: nutritional computation, caloric distribution, and meal recommendation using machine learning.
 
-### 1. Calorie Calculation (Mifflin-St Jeor Equation)
-Before using ML, we need to know *how much* you should eat.
-- **BMR**: Calories burned at rest.
-- **TDEE**: BMR × Activity Level (Sedentary, Active, etc.).
-- We split this TDEE into meals: Breakfast (25%), Lunch (35%), Dinner (30%), Snack (10%).
+### Nutritional Computation:
+The system calculates the user’s BMR using the Mifflin–St Jeor equation, which is known to be one of the most accurate formulas for estimating basal metabolic rate. The Total Daily Energy Expenditure (TDEE) is computed by multiplying BMR with an activity multiplier selected based on the user’s lifestyle. For users with specific goals, TDEE is then adjusted: a caloric deficit is applied for weight loss, and a caloric surplus is added for weight gain. To prevent unrealistic diets, a minimum threshold of 1200 kcal is enforced.
 
-### 2. K-Nearest Neighbors (KNN)
-This is the core ML algorithm.
-- We treat every food item as a point in space based on its **Calories**.
-- When we need a 500-calorie lunch, KNN searches the `food_data.csv` to find the food item that is mathematically "closest" to 500 calories.
+### Caloric Distribution:
+Daily calorie needs are distributed across meals as follows:
+- **Breakfast**: 25%
+- **Lunch**: 35%
+- **Dinner**: 30%
+- **Snacks**: 10%
 
-### 3. Heuristic Logic (The "Smart" Part)
-Raw ML isn't enough for realistic meals. We added custom logic:
-- **Combination**: If KNN picks "Paneer Butter Masala" (300 cal) for a 700 cal target, the code calculates the gap (400 cal) and fills it with Staples (4 Chapatis).
-- **Constraints**: If the gap requires 8 Chapatis, we cap it at 4 and trigger a "Side Dish Search" to fill the remaining calories with Pulao or a second vegetable.
-- **Variety Filter**: We use a `Set` data structure to remember "Paneer Butter Masala" was used for Lunch, so KNN is forced to pick a different neighbor for Dinner.
+Each meal is therefore assigned a target calorie value that the system attempts to match using machine learning.
+
+### Machine Learning Recommendation:
+The NearestNeighbors algorithm from scikit-learn is used to find dishes whose caloric values closely match the target amounts. This similarity-based approach identifies optimal dishes based on numeric proximity, making it suitable for calorie-matching tasks. For breakfast, the model introduces controlled randomness by selecting from the top three closest matches.
+
+### Meal Assembly Logic:
+For lunch and dinner, the system incorporates Indian dietary patterns by:
+- Selecting a main dish.
+- Determining whether a staple (chapati or rice) should be included.
+- Calculating the number of chapatis or cups of rice required to meet the remaining calories.
+- Adding side dishes or beverages with an 80% probability.
+- Ensuring dish diversity by avoiding previously used dishes.
+
+This multi-level logic ensures that recommended meals are not only calorie-matched but also culturally accurate and realistic.
+
+## 8. Implementation Details
+The backend is built using FastAPI, chosen for its speed, simplicity, and compatibility with modern frontend frameworks. A Pydantic model ensures that all user inputs are validated before processing.
+
+The `DietRecommender` class manages all data handling and recommendation logic. Upon initialization, it loads and preprocesses the dataset, builds categories, and prepares lists of side dishes and staples. The main method, `recommend()`, calculates calorie requirements, allocates calories across meals, selects dishes using machine learning, and assembles realistic meal combinations.
+
+The final output is returned as a structured JSON response containing:
+- BMR
+- TDEE
+- Total calories of the recommended meal plan
+- Nutritional breakdown for each meal
+- Full descriptive names of dishes along with sides and staples
+
+This architecture enables the system to be easily integrated with web or mobile applications.
+
+## 9. Results & Evaluation
+The Smart Meal Planner was evaluated by generating meal plans for multiple sets of user inputs. The results indicate that the system achieves consistent alignment between target calories and recommended dishes. The Nearest Neighbors algorithm was effective in identifying dishes closest to the caloric targets, and the use of additional combination logic ensured that meals were balanced, diverse, and culturally appropriate.
+
+The system reliably respected user preferences, avoided redundant selections, and produced results that resembled realistic Indian meal patterns. Overall, the evaluation confirmed that the system performs well as a personalized diet planning tool.
+
+## 10. Conclusion
+This project demonstrates how machine learning can effectively support personalized nutrition by automating the creation of daily meal plans. By integrating scientific calorie calculations with an intelligent recommendation model, the Smart Meal Planner provides accurate, practical, and culturally relevant meals tailored to each user. The focus on Indian cuisine fills a significant gap left by existing diet applications. The modular design and API-based architecture also make it suitable for real-world deployment in mobile health or fitness systems.
+
+## 11. Future Work & Limitations
+There are many ways the Smart Meal Planner can be improved in the future to offer users a more personalized diet-planning experience. In the future, the system can move beyond basic calorie planning and start incorporating more detailed nutritional aspects, including vitamins, minerals, and other micronutrients, so users receive diet plans that support overall health more holistically. It can also be expanded into a weekly or monthly planner, helping users build long-term healthy eating routines instead of thinking only one day at a time. Adding recipe details—such as preparation steps, cooking time, and ingredient lists—would make the recommendations far easier to follow in real life. Another meaningful improvement would be allowing users to apply advanced filters, such as allergies, health conditions, or specific lifestyles like high-protein, vegan, or diabetic-friendly diets. As the dataset grows, the planner could include more regional Indian dishes and variations, making the recommendations even more personalized and relatable.

@@ -8,7 +8,8 @@ const Form = ({ onSubmit }) => {
     gender: 'male',
     activity: 'moderate',
     preference: 'Veg',
-    goal: 'maintain' // Default goal
+    goal: 'maintain', // Default goal
+    health_condition: ''
   });
 
   const handleChange = (e) => {
@@ -58,6 +59,20 @@ const Form = ({ onSubmit }) => {
           <option value="weight_loss">Weight Loss</option>
           <option value="weight_gain">Weight Gain</option>
         </select>
+      </div>
+      <div className="form-group">
+        <label>Health Condition (Medical Mode)</label>
+        <input
+          type="text"
+          name="health_condition"
+          value={formData.health_condition}
+          onChange={handleChange}
+          placeholder="e.g. Diabetes, High BP, PCOS, Heart Disease"
+          className="form-control"
+        />
+        <small style={{ fontSize: '0.8rem', color: '#666', marginTop: '4px', display: 'block' }}>
+          Enter your condition to get personalized restrictions.
+        </small>
       </div>
       <div className="form-group">
         <label>Food Preference</label>

@@ -30,6 +30,14 @@ def preprocess_new_dataset(input_path, output_path):
         name = str(name).lower()
         
         # --- 1. STRICT EXCLUSIONS (Ingredients / Not a Meal) ---
+        # Explicit exclusions requested by user
+        # Also excluding breads that should be staples (handled by recommender) or are not standalone meals
+        if "bharwa karela" in name or "aloo canjee" in name or "onion tomato baghar" in name:
+             return "Exclude", "Exclude"
+        
+        if name.lower() in ["naan", "kulcha", "roti", "chapati", "chapati/roti", "butter naan", "garlic naan", "tandoori roti"]:
+             return "Exclude", "Exclude"
+
         # These should be removed from the dataset entirely by the caller loop, 
         # but if they slip through, mark them as Snack/Side to be safe.
         ingredient_keywords = [
@@ -67,7 +75,8 @@ def preprocess_new_dataset(input_path, output_path):
             "biscuit", "cookie", "cake", "pastry", "tart", "pie", "doughnut", 
             "chocolate", "candy", "sweet", "dessert", "ice cream", "halwa", "kheer", 
             "laddu", "barfi", "burfi", "pedha", "gulab jamun", "rasgulla", "jalebi", "mysore pak",
-            "sonpapdi", "rasmalai", "petha", "gazak", "chikki", "kalakand", "pinni", "modak"
+            "sonpapdi", "rasmalai", "petha", "gazak", "chikki", "kalakand", "pinni", "modak",
+            "patties", "bhel"
         ]
         
         if any(x in name for x in snack_keywords):
@@ -78,7 +87,7 @@ def preprocess_new_dataset(input_path, output_path):
             return "Snack", "Snack"
 
         # --- 3. BEVERAGES ---
-        if any(x in name for x in ["tea", "coffee", "juice", "shake", "lassi", "buttermilk", "milk", "drink", "sherbet", "thandai", "kanji", "smoothie", "soda", "water", "soup", "shorba", "cooler", "squash"]):
+        if any(x in name for x in ["tea", "coffee", "juice", "shake", "lassi", "buttermilk", "drink", "sherbet", "thandai", "kanji", "smoothie", "soda", "water", "soup", "shorba", "cooler", "squash"]):
             return "Beverage", "Side"
 
         # --- 4. SIDES ---
@@ -86,7 +95,7 @@ def preprocess_new_dataset(input_path, output_path):
             return "Side", "Side"
 
         # --- 5. BREAKFAST ---
-        breakfast_keywords = ["paratha", "dosa", "idli", "poha", "upma", "omelette", "bhurji", "cheela", "pancake", "waffle", "cereal", "oats", "cornflakes", "muesli", "appam", "uthappam", "puri", "poori", "bhatura", "thepla", "thalipeeth", "roti", "chapati", "naan", "kulcha"]
+        breakfast_keywords = ["paratha", "dosa", "idli", "poha", "upma", "omelette", "bhurji", "cheela", "pancake", "waffle", "cereal", "oats", "cornflakes", "muesli", "appam", "uthappam", "puri", "poori", "bhatura", "thepla", "thalipeeth"]
         
         if any(x in name for x in breakfast_keywords):
             return "Breakfast", "Breakfast"
@@ -94,8 +103,8 @@ def preprocess_new_dataset(input_path, output_path):
         # --- 6. MAIN COURSE (LUNCH/DINNER) ---
         
         # Rice / Complete Meals
-        if any(x in name for x in ["biryani", "pulao", "khichdi", "fried rice", "rice", "tahri", "bisibelebath", "lemon rice", "tamarind rice", "jeera rice", "curd rice", "daliya", "pasta", "noodle", "macaroni", "spaghetti", "lasagne", "chowmein"]):
-            if any(x in name for x in ["biryani", "khichdi", "bisibelebath", "curd rice", "fried rice", "daliya", "pasta", "noodle", "macaroni", "spaghetti", "lasagne", "chowmein"]):
+        if any(x in name for x in ["biryani", "pulao", "khichdi", "fried rice", "rice", "tahri", "bisibelebath", "lemon rice", "tamarind rice", "jeera rice", "curd rice", "daliya", "dalia", "pasta", "noodle", "macaroni", "spaghetti", "lasagne", "chowmein"]):
+            if any(x in name for x in ["biryani", "khichdi", "bisibelebath", "curd rice", "fried rice", "daliya", "dalia", "pasta", "noodle", "macaroni", "spaghetti", "lasagne", "chowmein"]):
                 return "Complete", "Lunch/Dinner"
             return "RiceSide", "Lunch/Dinner"
 

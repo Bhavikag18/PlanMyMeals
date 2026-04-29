@@ -45,7 +45,7 @@ Cracked wheat porridge (Meetha daliya),Veg,81.57,2.64,4.08,8.87,Dinner,Complete
 Semolina porridge (Suji/Rava daliya),Veg,100.89,3.75,4.08,12.39,Lunch,Complete
 Semolina porridge (Suji/Rava daliya),Veg,100.89,3.75,4.08,12.39,Dinner,Complete
 Oatmeal Porridge,Veg,72.85,2.6,3.22,8.77,Snack,Snack
-Cornflakes with milk,Veg,117.33,3.59,5.12,14.95,Side,Beverage
+Cornflakes with milk,Veg,117.33,3.59,5.12,14.95,Breakfast,Breakfast
 Rice flakes (Chiwda/Aval),Veg,112.44,3.62,3.99,15.57,Lunch,RiceSide
 Rice flakes (Chiwda/Aval),Veg,112.44,3.62,3.99,15.57,Dinner,RiceSide
 Wheat flakes,Veg,112.44,3.62,3.99,15.57,Snack,Snack
@@ -78,7 +78,6 @@ Hot and sour soup,Veg,31.51,3.12,1.31,1.78,Side,Beverage
 Talaumein soup,Veg,35.63,10.12,12.78,4.17,Side,Beverage
 Cold cucumber soup (Thanda kheere ka soup),Veg,48.03,2.99,1.99,4.58,Snack,Snack
 Cold summer garden soup,Veg,49.19,8.57,14.08,2.65,Side,Beverage
-Chapati/Roti,Veg,202.31,5.88,3.56,35.65,Breakfast,Breakfast
 Plain parantha/paratha,Veg,298.3,5.06,16.86,30.69,Breakfast,Breakfast
 Potato parantha/paratha (Aloo ka parantha/paratha),Veg,205.04,3.7,10.22,23.92,Breakfast,Breakfast
 Radish parantha/paratha (Mooli ka parantha/paratha),Veg,183.52,3.3,9.53,20.54,Breakfast,Breakfast
@@ -139,14 +138,13 @@ Pasta hot pot,Veg,125.17,5.84,6.47,11.6,Lunch,Complete
 Pasta hot pot,Veg,125.17,5.84,6.47,11.6,Dinner,Complete
 Chicken lasagne,Non-Veg,187.49,10.45,10.36,13.9,Lunch,Complete
 Chicken lasagne,Non-Veg,187.49,10.45,10.36,13.9,Dinner,Complete
-Naan,Veg,286.45,8.05,4.99,51.75,Breakfast,Breakfast
 Bhatura,Veg,793.2,1.63,82.56,10.73,Breakfast,Breakfast
 Idli,Veg,137.54,4.64,0.33,28.18,Breakfast,Breakfast
 Masala dosa,Veg,164.58,3.29,7.84,19.57,Breakfast,Breakfast
 Semolina dosa (Suji/Rava dosa),Veg,227.05,7.3,7.12,32.84,Breakfast,Breakfast
 Onion tomato uttapam,Veg,462.02,1.91,45.3,11.32,Snack,Snack
 Paneer kaathi roll,Veg,285.94,6.92,19.55,20.1,Snack,Snack
-Makki ki roti,Veg,263.97,3.49,16.85,24.19,Breakfast,Breakfast
+Makki ki roti,Veg,263.97,3.49,16.85,24.19,Snack,Snack
 Washed moong dal (Dhuli moong ki dal),Veg,50.0,2.68,1.68,5.91,Lunch,Gravy
 Washed moong dal (Dhuli moong ki dal),Veg,50.0,2.68,1.68,5.91,Dinner,Gravy
 Washed urad dal (Dhuli urad ki dal),Veg,61.32,2.51,2.98,5.84,Lunch,Gravy
@@ -505,7 +503,7 @@ Sprouted moong daliya ,Veg,111.56,2.81,4.71,14.77,Dinner,Complete
 Sprouted moong poha ,Veg,192.6,5.59,6.89,26.6,Breakfast,Breakfast
 Pearl millet ladoo (Bajra ladoo),Veg,319.66,9.61,8.06,50.98,Snack,Snack
 Paushtik ladoo,Veg,485.87,7.65,24.98,60.34,Snack,Snack
-Paushtik roti,Veg,149.26,7.17,1.51,26.59,Breakfast,Breakfast
+Paushtik roti,Veg,149.26,7.17,1.51,26.59,Snack,Snack
 Semolina carrot vada (Suji gajar vada),Veg,699.53,1.56,74.07,6.52,Snack,Snack
 Dhokla,Veg,216.49,13.45,5.28,30.68,Snack,Snack
 Kashmiri tea (Kehwa),Veg,24.9,0.17,0.51,5.23,Side,Beverage
@@ -518,8 +516,6 @@ Gingo,Veg,48.02,0.14,0.06,12.42,Snack,Snack
 Mintade,Veg,40.32,0.03,0.02,10.59,Snack,Snack
 Canjee,Veg,6.61,0.24,0.42,0.44,Snack,Snack
 Cauliflower canjee (Phoolgobhi ki canjee),Veg,6.9,0.39,0.42,0.35,Snack,Snack
-Potato canjee (Aloo canjee),Veg,16.26,0.44,0.39,2.69,Lunch,Dry
-Potato canjee (Aloo canjee),Veg,16.26,0.44,0.39,2.69,Dinner,Dry
 Vermicelli porridge (Semiya/Seviyan porridge),Veg,78.4,2.5,2.98,10.56,Snack,Snack
 Semolina upma (Suji/Rava upma),Veg,147.89,3.3,7.49,16.31,Breakfast,Breakfast
 Vermicelli upma (Semiya/Seviyan upma),Veg,149.11,3.11,7.45,16.88,Snack,Snack
@@ -660,7 +656,8 @@ Bengal fish curry (Bengali machli curry),Non-Veg,109.43,7.26,7.03,4.42,Lunch,Gra
 Bengal fish curry (Bengali machli curry),Non-Veg,109.43,7.26,7.03,4.42,Dinner,Gravy
 Fish finger,Non-Veg,542.9,5.66,55.82,4.47,Lunch,Gravy
 Fish finger,Non-Veg,542.9,5.66,55.82,4.47,Dinner,Gravy
-Fish in coconut milk (Nariyal ke doodh ke saath machli),Non-Veg,86.21,8.66,4.43,2.73,Side,Beverage
+Fish in coconut milk (Nariyal ke doodh ke saath machli),Non-Veg,86.21,8.66,4.43,2.73,Lunch,Gravy
+Fish in coconut milk (Nariyal ke doodh ke saath machli),Non-Veg,86.21,8.66,4.43,2.73,Dinner,Gravy
 Baked stuffed fish,Non-Veg,121.96,16.14,5.43,2.12,Lunch,Gravy
 Baked stuffed fish,Non-Veg,121.96,16.14,5.43,2.12,Dinner,Gravy
 Fish pie,Non-Veg,120.9,9.25,5.77,7.74,Snack,Snack
@@ -840,8 +837,7 @@ Savoury puffs,Veg,190.79,9.51,15.24,10.8,Snack,Snack
 Choux swans,Veg,216.34,4.35,15.6,14.92,Snack,Snack
 Potato aigrettes,Veg,530.03,2.35,54.24,8.01,Snack,Snack
 Savoury cheese horns,Veg,295.15,5.66,20.71,21.38,Snack,Snack
-Paneer patties,Veg,338.58,7.6,23.96,22.79,Lunch,Gravy
-Paneer patties,Veg,338.58,7.6,23.96,22.79,Dinner,Gravy
+Paneer patties,Veg,338.58,7.6,23.96,22.79,Snack,Snack
 Vegetable patties ,Veg,261.92,4.01,17.74,20.98,Snack,Snack
 Pearl millet infant food (Bajra shishu aahaar),Veg,362.44,11.98,6.62,62.1,Snack,Snack
 Sajina,Veg,345.26,10.81,3.03,66.87,Snack,Snack
@@ -867,7 +863,7 @@ Poshtik namak paras,Veg,613.39,6.49,56.58,19.52,Snack,Snack
 Soya chikki,Veg,423.7,7.18,15.51,62.89,Snack,Snack
 Besan bathua chilla/cheela,Veg,373.82,11.48,18.57,40.65,Breakfast,Breakfast
 Atta dal burfi ,Veg,298.8,6.66,12.47,40.64,Snack,Snack
-Soya roti,Veg,283.96,9.18,9.23,40.03,Breakfast,Breakfast
+Soya roti,Veg,283.96,9.18,9.23,40.03,Snack,Snack
 Poshtik khichdi/khichri,Veg,93.37,3.04,1.88,15.64,Lunch,Complete
 Poshtik khichdi/khichri,Veg,93.37,3.04,1.88,15.64,Dinner,Complete
 Namkeen daliya,Veg,295.11,8.29,7.99,49.32,Lunch,Complete
@@ -875,8 +871,6 @@ Namkeen daliya,Veg,295.11,8.29,7.99,49.32,Dinner,Complete
 Sprouts upma ,Veg,316.25,9.5,10.44,44.96,Breakfast,Breakfast
 Semolina idli (Suji/Rava idli),Veg,206.39,9.34,3.47,33.67,Breakfast,Breakfast
 Poshtik chilla/cheela,Veg,159.53,4.85,3.04,27.47,Breakfast,Breakfast
-Stuffed bittergourd (dry) (Bharwa karela),Veg,217.65,1.29,22.38,2.49,Lunch,Dry
-Stuffed bittergourd (dry) (Bharwa karela),Veg,217.65,1.29,22.38,2.49,Dinner,Dry
 Cauliflower potato canjee,Veg,16.79,0.57,0.39,2.63,Snack,Snack
 Mango milkshake with ice cream (Aam milkshake ice cream ke saath),Veg,68.35,1.93,2.8,9.18,Snack,Snack
 Pineapple milkshake with ice cream (Ananas milkshake ice cream ke saath),Veg,68.49,1.93,2.75,9.33,Snack,Snack
@@ -889,7 +883,7 @@ Cucumber sharbat (Kheere ka sharbat),Veg,27.28,0.26,0.06,6.64,Snack,Snack
 Apple oats chia seed smoothie,Veg,85.64,3.49,2.48,13.07,Side,Beverage
 Nannari sharbat,Veg,88.79,0.01,0.01,23.62,Snack,Snack
 Semolina milk drink (Thari kanji),Veg,44.16,0.98,1.36,6.93,Side,Beverage
-Saffron milk (Kesariya doodh),Veg,102.18,3.17,4.57,12.64,Side,Beverage
+Saffron milk (Kesariya doodh),Veg,102.18,3.17,4.57,12.64,Snack,Snack
 Black rice kheer (Chak-hao kheer),Veg,147.94,4.37,4.91,22.93,Snack,Snack
 Coconut kheer (Nariyal ki kheer),Veg,162.61,3.4,10.55,14.42,Snack,Snack
 Apple sago payasam (Seb aur sabudana ki kheer),Veg,136.5,3.13,7.66,14.4,Snack,Snack
@@ -995,7 +989,7 @@ Banana appam,Veg,469.81,1.17,42.53,20.06,Breakfast,Breakfast
 Veg manchurian,Veg,585.64,0.89,61.65,6.82,Snack,Snack
 Pav bhaji,Veg,96.53,2.66,4.32,11.99,Snack,Snack
 Rice murukku,Veg,593.99,5.41,48.22,33.29,Snack,Snack
-Bhel puri ,Veg,509.89,3.52,47.91,16.47,Breakfast,Breakfast
+Bhel puri ,Veg,509.89,3.52,47.91,16.47,Snack,Snack
 Semolina dhokla (Suji/Rava dhokla),Veg,194.91,5.44,5.2,30.86,Snack,Snack
 Spicy corn chaat ,Veg,479.8,4.61,46.55,11.45,Snack,Snack
 Jackfruit fritters (Ponsa mulik/Kathal ka pakora),Veg,597.79,2.34,54.41,24.0,Snack,Snack
@@ -1051,13 +1045,13 @@ Choux pastry,Veg,222.37,5.55,14.96,16.2,Snack,Snack
 Flaky pastry,Veg,443.94,4.69,31.99,33.61,Snack,Snack
 Sponge cake ,Veg,253.77,9.18,4.74,44.63,Snack,Snack
 Channa murmura premix,Veg,339.09,10.59,3.28,72.59,Snack,Snack
-Cracked wheat and green gram dal premix (Dalia moong dal premix),Veg,362.16,15.89,5.11,64.75,Lunch,Gravy
-Cracked wheat and green gram dal premix (Dalia moong dal premix),Veg,362.16,15.89,5.11,64.75,Dinner,Gravy
+Cracked wheat and green gram dal premix (Dalia moong dal premix),Veg,362.16,15.89,5.11,64.75,Lunch,Complete
+Cracked wheat and green gram dal premix (Dalia moong dal premix),Veg,362.16,15.89,5.11,64.75,Dinner,Complete
 Rice flakes and roasted channa ,Veg,333.4,10.57,2.94,71.94,Lunch,RiceSide
 Rice flakes and roasted channa ,Veg,333.4,10.57,2.94,71.94,Dinner,RiceSide
 Spinach soup in milk ,Veg,56.72,2.89,3.2,3.98,Side,Beverage
 Vegetable soup,Veg,55.21,2.22,1.55,7.6,Side,Beverage
-Mashed banana with milk,Veg,95.43,2.51,2.99,14.62,Side,Beverage
+Mashed banana with milk,Veg,95.43,2.51,2.99,14.62,Snack,Snack
 Poha with curd (Poha aur dahi),Veg,173.32,6.01,4.65,26.72,Side,Side
 Potato with curd,Veg,73.18,3.19,1.33,12.01,Side,Side
 Sweet wheat porridge (Sweet dalia),Veg,140.66,5.11,2.79,23.77,Snack,Snack
@@ -1081,7 +1075,6 @@ Home made plain noodles,Veg,238.78,6.21,3.56,44.5,Lunch,Complete
 Home made plain noodles,Veg,238.78,6.21,3.56,44.5,Dinner,Complete
 Dal moong,Veg,43.69,2.2,1.62,4.92,Lunch,Gravy
 Dal moong,Veg,43.69,2.2,1.62,4.92,Dinner,Gravy
-Onion tomato baghar (Pyaaz tamatar ka tadka),Veg,137.52,1.26,11.98,6.17,Snack,Snack
 Marmalade (Murabba),Veg,143.76,0.23,0.04,37.64,Snack,Snack
 Lemon green chilli pickle (Nimboo aur hari mirch ka achaar),Veg,14.07,0.85,0.24,2.14,Side,Side
 Brinjal pickle (Baingan ka achaar),Veg,139.01,2.24,12.98,4.23,Side,Side
